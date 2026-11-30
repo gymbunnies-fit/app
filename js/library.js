@@ -300,6 +300,12 @@ export const MACHINES = [
      ["lowerBack", "Arching off the pad to push heavier plates", "Keep your back and hips on the pad and feet flat."],
      ["neck", "Neck tension from pushing the head into the pad", "Keep your head resting, chin slightly tucked."]],
     { uni: true, focus2: ["shoulders", "arms"], tip: "Plate-loaded: the arms alone weigh about 11 lb (5 kg) per side before plates, so count that in. Set the seat so the handles start at upper-chest height." }),
+  M("m-hs-horizontal-bench", "Hammer Strength Horizontal Bench Press", ["chest"], "push", [1, 2, 0], "lying", { shoulders: 1, elbows: 1, wrists: 1 }, "3 × 8–12",
+    "Plate-loaded flat bench press. Lie on the bench with the handles over your mid-chest, press up until your arms are almost straight, then lower slowly to a light chest stretch. Each arm moves on its own, so you can press together or one side at a time to even out a weaker side.",
+    [["shoulders", "Front-of-shoulder strain when the handles come down too far", "Keep elbows about 45° from your body and stop lowering when your hands are about level with your chest."],
+     ["lowerBack", "Arching off the bench to push heavier plates", "Keep your back and hips on the pad and feet flat on the floor."],
+     ["elbows", "Elbow strain from snapping the arms straight", "Stop just short of locking out."]],
+    { uni: true, focus2: ["shoulders", "arms"], tip: "Iso-Lateral Horizontal Bench Press. Plate-loaded: the sticker says it starts at 18 lb (8.2 kg) before plates, so count that in. Line the handles up with your mid-chest before you start." }),
   M("m-pec-fly", "Pectoral Fly", ["chest"], "isolation", [1, 1, 0], "seated", { shoulders: 2, elbows: 1 }, "3 × 12–15",
     "Arms out wide with a slight bend in the elbows. Bring the handles together in front of your chest like hugging a barrel, squeeze, then open slowly.",
     [["shoulders", "Shoulder or chest strain at the wide stretch", "Set the start position so your hands are just behind your chest, not far behind. Light weight, slow on the way back."],
@@ -589,7 +595,7 @@ export function normalizeLib(e) {
 
 // Which of our machines can stand in for each plan exercise. Shown as "At our gym" buttons on the Workout tab.
 export const PLAN_MACHINES = {
-  "a-mon-cp": ["m-chest-press", "m-mts-chest-press"], "a-mon-inc": ["m-mts-incline", "m-super-incline"], "a-mon-sp": ["m-shoulder-press", "m-mts-shoulder-press"],
+  "a-mon-cp": ["m-chest-press", "m-mts-chest-press", "m-hs-horizontal-bench"], "a-mon-inc": ["m-mts-incline", "m-super-incline"], "a-mon-sp": ["m-shoulder-press", "m-mts-shoulder-press"],
   "a-mon-push": ["m-triceps-ext", "m-triceps-press"], "a-mon-fly": ["m-pec-fly", "m-cs-fly"],
   "a-tue-pd": ["m-lat-pulldown", "m-mts-pulldown", "m-cs-pulldown"], "a-tue-row": ["m-seated-row", "m-mts-row", "m-cs-low-row"], "a-tue-pu": ["m-assist"], "a-tue-bext": ["m-back-ext"],
   "a-tue-rdelt": ["m-rear-delt"], "a-tue-curl": ["m-arm-curl", "m-biceps-curl"],
