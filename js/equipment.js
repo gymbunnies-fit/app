@@ -83,7 +83,7 @@ export const EQUIPMENT = [
   E("pullover-machine", "Pullover machine", "machine", "nautilus pullover"),
   E("dip-chin-combo", "Dip and chin tower", "machine", "power tower combo"),
   E("calf-machine", "Standing calf raise machine", "machine", "calf extension calf raise"),
-  E("seated-calf", "Seated calf raise machine", "machine", "seated calf"),
+  E("seated-calf", "Seated calf raise machine", "machine", "seated calf hammer strength plate-loaded"),
   E("hack-squat", "Hack squat", "machine", "hack squat machine"),
   E("pendulum-squat", "Pendulum squat", "machine", ""),
   E("belt-squat", "Belt squat", "machine", ""),

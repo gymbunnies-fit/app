@@ -430,7 +430,13 @@ export const MACHINES = [
     "Balls of your feet on the platform, push it away by pointing your toes, pause, then let your heels come back slowly.",
     [["ankles", "Achilles and foot strain, and a risk for a healing foot", "Hold off while a foot injury is healing. When you come back to it, use light weight and a short range."],
      ["knees", "Knee strain from locking out", "Keep a tiny bend in your knees."]],
-    { tip: "Set the seat so your legs are almost straight with only the balls of your feet on the platform. The seated stand-in for the Smith calf raise." })
+    { tip: "Set the seat so your legs are almost straight with only the balls of your feet on the platform. The seated stand-in for the Smith calf raise." }),
+  M("m-hs-seated-calf", "Hammer Strength Seated Calf", ["calves"], "isolation", [1, 1, 0], "seated", { ankles: 2 }, "3 × 12–15",
+    "Plate-loaded. Sit with the pad snug on your lower thighs just above the knees and the balls of your feet on the foot bar. Release the safety lever, let your heels drop for a gentle stretch, then push up onto your toes as high as you can, pause, and lower slowly. With your knees bent it works the deeper calf muscle (the soleus) more than a standing calf raise does.",
+    [["ankles", "Achilles and foot strain, and a risk for a healing foot", "Hold off while a foot injury is healing. When you come back to it, use light weight and only a small heel drop."],
+     ["ankles", "Ankle rolling outward at the top", "Keep your weight over the big toe and second toe, not the outside edge of the foot."],
+     ["knees", "Knee pressure from the pad", "Rest the pad on your thighs above the knees, never on the kneecaps."]],
+    { tip: "Plate-loaded: the sticker says it starts at 60 lb (27.2 kg) before plates, so count that in. Set the pad so it sits snug on your thighs above the knees, and flip the safety lever back on before you step out. A seated swap for the calf raise." })
 ];
 
 BUILTIN.push(...MACHINES);
@@ -600,9 +606,9 @@ export const PLAN_MACHINES = {
   "a-tue-pd": ["m-lat-pulldown", "m-mts-pulldown", "m-cs-pulldown"], "a-tue-row": ["m-seated-row", "m-mts-row", "m-cs-low-row"], "a-tue-pu": ["m-assist"], "a-tue-bext": ["m-back-ext"],
   "a-tue-rdelt": ["m-rear-delt"], "a-tue-curl": ["m-arm-curl", "m-biceps-curl"],
   "a-wed-sq": ["m-leg-press"], "a-wed-curl": ["m-leg-curl"], "a-wed-ext": ["m-leg-ext"],
-  "a-thu-goblet": ["m-leg-press"], "a-thu-curl": ["m-biceps-curl", "m-arm-curl"], "a-thu-calf": ["m-calf"],
+  "a-thu-goblet": ["m-leg-press"], "a-thu-curl": ["m-biceps-curl", "m-arm-curl"], "a-thu-calf": ["m-calf", "m-hs-seated-calf"],
   "b-mon-inc": ["m-mts-incline", "m-super-incline"], "b-mon-fly": ["m-pec-fly", "m-cs-fly"], "b-mon-sp": ["m-shoulder-press", "m-mts-shoulder-press"], "b-mon-dip": ["m-assist", "m-triceps-press"], "b-mon-ohext": ["m-triceps-ext"],
   "b-tue-cgpd": ["m-mts-pulldown", "m-lat-pulldown", "m-cs-pulldown"], "b-tue-csrow": ["m-mts-row", "m-seated-row", "m-cs-low-row"], "b-tue-bext": ["m-back-ext"], "b-tue-face": ["m-rear-delt"], "b-tue-hammer": ["m-arm-curl", "m-biceps-curl"],
   "b-wed-lp": ["m-leg-press"], "b-wed-curl": ["m-leg-curl"],
-  "b-thu-rot": ["m-rotary-torso"], "b-thu-hold": ["m-back-ext"], "b-thu-goblet": ["m-leg-press"], "b-thu-curl": ["m-arm-curl", "m-biceps-curl"], "b-thu-calf": ["m-calf"]
+  "b-thu-rot": ["m-rotary-torso"], "b-thu-hold": ["m-back-ext"], "b-thu-goblet": ["m-leg-press"], "b-thu-curl": ["m-arm-curl", "m-biceps-curl"], "b-thu-calf": ["m-calf", "m-hs-seated-calf"]
 };
