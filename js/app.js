@@ -35,7 +35,7 @@ import { focusSaved, openKey, stretchBox, viewToday } from "./views/workout.js";
 
 // ---------------------------------------------------------------- helpers
 // Shown at the bottom of Settings so you can tell whether a phone has the latest update. Bump with sw.js VERSION.
-const APP_VERSION = "74";
+const APP_VERSION = "75";
 // The app's name lives here only (plus app-v41.webmanifest and the <title> tags in index.html, which can't read JS).
 const APP_NAME = "GymBunnies.fit";
 const $ = (s, r = document) => r.querySelector(s);
@@ -682,11 +682,12 @@ function drawLibSwap() {
 
 function riskBlock(m) {
   const j = Object.entries(m.joints || {}).filter(([, v]) => v);
-  if (!j.length && !m.risks?.length && !m.heavy && !m.tip) return "";
+  if (!j.length && !m.risks?.length && !m.heavy && !m.tip && !m.base) return "";
   return `<div class="risk"><h4>Joints and injury risks</h4>
     ${j.length ? `<div class="joint-chips">${j.map(([k, v]) => `<span class="jchip ${v === 2 ? "high" : ""}">${esc(JOINTS[k])}: ${v === 2 ? "high load" : "some load"}</span>`).join("")}</div>` : ""}
     ${m.risks?.length ? `<ul class="risks">${m.risks.map(r => `<li><b>${esc(r.risk)}.</b> ${esc(r.avoid || "")}</li>`).join("")}</ul>` : ""}
     ${m.heavy ? `<p class="small"><b>If the dumbbells run out (about ${Q.gymDetails(currentGym()).dbMax || 50} lb at ${esc(currentGym().name)}):</b> ${esc(m.heavy)}</p>` : ""}
+    ${m.base ? `<p class="small"><b>Starting weight:</b> ${esc(m.base)} lb (${esc((m.base * 0.45359237).toFixed(1))} kg) before plates.</p>` : ""}
     ${m.tip ? `<p class="small"><b>Setting up the machine:</b> ${esc(m.tip)}</p>` : ""}
     ${m.mts ? `<p class="small"><b>MTS:</b> each arm moves on its own. Press or pull with both, or one side at a time to even out a weaker side.</p>` : ""}
     <p class="small muted">General guidance, not medical advice. Sharp or lasting pain is worth a doctor or physical therapist visit.</p></div>`;
@@ -793,6 +794,7 @@ function libForm(m) {
       <label class="field">Effort${lvl("effort", LEVEL.effort, m.effort || 2)}</label>
       <label class="field">Impact${lvl("impact", LEVEL.impact, m.impact || 0, 0)}</label>
       <label class="field">Sets × reps<input type="text" id="lib-sr" value="${esc(m.sr || "3 × 10")}"></label>
+      <label class="field">Starting weight before plates (lb)<input type="number" id="lib-base" inputmode="decimal" min="0" step="any" value="${m.base ? esc(m.base) : ""}" placeholder="Plate-loaded only" aria-describedby="lib-base-hint"><span class="small muted" id="lib-base-hint">On the machine's sticker. Leave blank if it isn't plate-loaded.</span></label>
     </div>
     <label class="check"><input type="checkbox" id="lib-db" ${m.db ? "checked" : ""}><span>Dumbbells (weight per hand)</span></label>
     <label class="check"><input type="checkbox" id="lib-uni" ${m.unilateral ? "checked" : ""}><span>One side at a time</span></label>
@@ -824,6 +826,7 @@ function saveLibrary() {
     name, focus, equip: $("#lib-equip").value, pattern: $("#lib-pattern").value, position: $("#lib-position").value, kind: $("#lib-kind").value,
     difficulty: +$("#lib-difficulty").value, effort: +$("#lib-effort").value, impact: +$("#lib-impact").value, sr: $("#lib-sr").value.trim() || "3 × 10",
     db: $("#lib-db").checked, unilateral: $("#lib-uni").checked, joints, how: $("#lib-how").value.trim(), risks,
+    base: Math.max(0, Math.min(1000, +$("#lib-base").value || 0)),
     tags: [...new Set($("#lib-tags").value.split(",").map(x => x.trim().replace(/\s+/g, " ").slice(0, 60)).filter(Boolean))].slice(0, 20), auto: false
   });
   toast(state.libEdit !== "new" ? "Saved." : `Added ${name}.`); state.libEdit = null; render();

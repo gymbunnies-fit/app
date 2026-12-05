@@ -274,8 +274,9 @@ export const STRETCH_BY_FOCUS = {
 
 // ---------------------------------------------------------------- Planet Fitness purple machines (our gym's inventory)
 // MTS = Hammer Strength MTS: each arm moves on its own, so you can work one side at a time and the stronger side can't take over.
+// base = what a plate-loaded machine weighs before plates, in lb (from its sticker). Shown on the Workout tab.
 // M(...) is L(...) for machines: no dumbbells, weight steps follow Settings → Our gym → Machine step. tip = how to set the machine up.
-const M = (id, name, focus, pattern, lv, position, joints, sr, how, risks, o = {}) => ({ ...L(id, name, focus, pattern, lv, position, joints, sr, how, risks, { ...o, equip: "machine", db: false }), tip: o.tip || "", mts: !!o.mts });
+const M = (id, name, focus, pattern, lv, position, joints, sr, how, risks, o = {}) => ({ ...L(id, name, focus, pattern, lv, position, joints, sr, how, risks, { ...o, equip: "machine", db: false }), tip: o.tip || "", mts: !!o.mts, ...(o.base ? { base: o.base } : {}) });
 
 export const MACHINES = [
   // ---- chest
@@ -305,7 +306,7 @@ export const MACHINES = [
     [["shoulders", "Front-of-shoulder strain when the handles come down too far", "Keep elbows about 45° from your body and stop lowering when your hands are about level with your chest."],
      ["lowerBack", "Arching off the bench to push heavier plates", "Keep your back and hips on the pad and feet flat on the floor."],
      ["elbows", "Elbow strain from snapping the arms straight", "Stop just short of locking out."]],
-    { uni: true, focus2: ["shoulders", "arms"], tip: "Iso-Lateral Horizontal Bench Press. Plate-loaded: the sticker says it starts at 18 lb (8.2 kg) before plates, so count that in. Line the handles up with your mid-chest before you start." }),
+    { uni: true, focus2: ["shoulders", "arms"], base: 18, tip: "Iso-Lateral Horizontal Bench Press. Plate-loaded: the sticker says it starts at 18 lb (8.2 kg) before plates, so count that in. Line the handles up with your mid-chest before you start." }),
   M("m-pec-fly", "Pectoral Fly", ["chest"], "isolation", [1, 1, 0], "seated", { shoulders: 2, elbows: 1 }, "3 × 12–15",
     "Arms out wide with a slight bend in the elbows. Bring the handles together in front of your chest like hugging a barrel, squeeze, then open slowly.",
     [["shoulders", "Shoulder or chest strain at the wide stretch", "Set the start position so your hands are just behind your chest, not far behind. Light weight, slow on the way back."],
@@ -436,7 +437,7 @@ export const MACHINES = [
     [["ankles", "Achilles and foot strain, and a risk for a healing foot", "Hold off while a foot injury is healing. When you come back to it, use light weight and only a small heel drop."],
      ["ankles", "Ankle rolling outward at the top", "Keep your weight over the big toe and second toe, not the outside edge of the foot."],
      ["knees", "Knee pressure from the pad", "Rest the pad on your thighs above the knees, never on the kneecaps."]],
-    { tip: "Plate-loaded: the sticker says it starts at 60 lb (27.2 kg) before plates, so count that in. Set the pad so it sits snug on your thighs above the knees, and flip the safety lever back on before you step out. A seated swap for the calf raise." })
+    { base: 60, tip: "Plate-loaded: the sticker says it starts at 60 lb (27.2 kg) before plates, so count that in. Set the pad so it sits snug on your thighs above the knees, and flip the safety lever back on before you step out. A seated swap for the calf raise." })
 ];
 
 BUILTIN.push(...MACHINES);
@@ -595,7 +596,7 @@ BUILTIN.push(...BARBELL_MOVES);
 export function normalizeLib(e) {
   return {
     focus: [], focus2: [], pattern: "", difficulty: 1, effort: 2, impact: 0, position: "", unilateral: false,
-    joints: {}, sr: "3 × 10", how: e.notes || "", risks: [], kind: "load", db: false, heavy: "", tip: "", equip: "machine", ...e
+    joints: {}, sr: "3 × 10", how: e.notes || "", risks: [], kind: "load", db: false, heavy: "", tip: "", base: 0, equip: "machine", ...e
   };
 }
 

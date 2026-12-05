@@ -191,6 +191,7 @@ function exerciseCard(u, date, ex, added, s, idx = 0, count = 0, cardOpts = {}) 
   const sore = safety ? conflicts(safety, u) : { high: [], some: [] };
   const smithBar = Q.gymDetails(currentGym(u, date)).smithBar || gymSet().smithBar;
   const smith = /smith/i.test(def.name) ? (smithBar ? `Smith bar: ${smithBar} lb. Log it the same way every time (with or without the bar).` : "Smith bar weight isn't set yet. Add it in Settings → My Gyms once you check.") : "";
+  const base = lib?.base ? `Starting weight: ${lib.base} lb (${(lib.base * 0.45359237).toFixed(1)} kg) before plates. Log it the same way every time (plates only, or plates plus ${lib.base} lb).` : "";
   const tags = `${ex.custom || lib ? "" : ex.lib ? `<span class="tag orig">Library</span>` : `<span class="tag ${ex.tag}">${ex.tag === "orig" ? "Original" : "New"}</span>`}${added ? `<span class="tag orig">Added</span>` : ""}`;
   const open = isOpen(u, date, ex.id, d, cardOpts.forceOpen);
   const checked = d.sets.filter(x => x.done).length;
@@ -211,6 +212,7 @@ function exerciseCard(u, date, ex, added, s, idx = 0, count = 0, cardOpts = {}) 
     ${standInNote(u, date, ex, d, def)}
     ${ex.notes?.[u] ? `<div class="note">${esc(ex.notes[u])}</div>` : ""}
     ${smith ? `<div class="small muted">${esc(smith)}</div>` : ""}
+    ${base ? `<div class="small muted base-note">${esc(base)}</div>` : ""}
     ${last ? `<div class="last small muted">Last time was ${S.fmtDate(last.date)}.</div>` : ""}
     ${prevV ? `<div class="pill hold use-last"><span>Last time (${S.fmtDate(prevV.date)}) you did <b>${esc(prevV.name)}</b> here instead.</span><button type="button" class="btn small" data-act="useLastV" data-v="${esc(prevV.variant || "std")}">Use that again</button></div>` : ""}
     ${state.partner ? `<div class="last">${esc(PROFILES[pu].name)}: ${pLast ? `<b>${esc(S.describeSets(pLast.kind, pLast.db, pLast.sets))}</b>` : "no history yet"}</div>` : ""}
